@@ -1,0 +1,7 @@
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+
+[alias]
+# Quando scrivi 'cargo dev', applica le flag veloci ed esegue il progetto
+dev = ["run", "--config", "build.rustflags=[\"-C\", \"link-arg=-fuse-ld=lld\"]"]
+

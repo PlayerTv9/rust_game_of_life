@@ -1,0 +1,27 @@
+[package]
+name = "gameOfLife"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = "0.18.1"
+rand = "0.10.2"
+
+# --- PROFILO DEV (Sviluppo locale veloce) ---
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only" # Riduce enormemente il lavoro del linker
+strip = "none"
+
+# Compila tutte le dipendenze esterne (Bevy) con ottimizzazione massima
+# così non devi ricompilarle continuamente e il gioco gira fluido.
+[profile.dev.package."*"]
+opt-level = 3
+
+# --- PROFILO RELEASE (Produzione pulita e performante) ---
+[profile.release]
+opt-level = 3
+debug = false
+lto = "thin"    # Link-Time Optimization per ridurre le dimensioni
+codegen-units = 1
+strip = true    # Rimuove tutti i simboli di debug dal file finale
